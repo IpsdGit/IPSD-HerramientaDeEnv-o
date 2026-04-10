@@ -1,0 +1,5 @@
+pandas
+openpyxl
+customtkinter
+pywin32
+pyinstaller
