@@ -113,12 +113,13 @@ class AppEnvioMasivo(ctk.CTk):
         super().__init__()
 
         self.title("Herramienta de Envío")
-        self.geometry("1500x950")
+        self.geometry("1600x950")
         self.resizable(True, True)
-        self.minsize(1400, 900)
-
-        # Centrar la ventana en la pantalla
-        self.centrar_ventana()
+        self.minsize(1400, 800)
+        
+        # Actualizar y maximizar ventana automáticamente
+        self.update_idletasks()
+        self.state('zoomed')
 
         ctk.set_appearance_mode("light")
         ctk.set_default_color_theme("blue")
@@ -133,7 +134,7 @@ class AppEnvioMasivo(ctk.CTk):
         self.grid_rowconfigure(0, weight=0)  # Título
         self.grid_rowconfigure(1, weight=0)  # Descripción
         self.grid_rowconfigure(2, weight=0)  # Top
-        self.grid_rowconfigure(3, weight=1)  # Body (expandible)
+        self.grid_rowconfigure(3, weight=1)  # Body (expandible - solo tabla)
         self.grid_rowconfigure(4, weight=0)  # Barra y label
         self.grid_rowconfigure(5, weight=0)  # Log
 
@@ -209,28 +210,29 @@ class AppEnvioMasivo(ctk.CTk):
 
         body = ctk.CTkFrame(self, corner_radius=8)
         body.grid(row=3, column=0, padx=20, pady=8, sticky="nsew")
-        body.grid_columnconfigure(0, weight=4)
-        body.grid_columnconfigure(1, weight=1)
-        body.grid_rowconfigure(0, weight=1)
+        body.grid_columnconfigure(0, weight=1)  # Tabla y configuración
+        body.grid_columnconfigure(1, weight=0)  # Derecha con espacio fijo (para botones)
+        body.grid_rowconfigure(0, weight=1)  # Solo tabla se expande
 
         izquierda = ctk.CTkFrame(body, corner_radius=8)
         izquierda.grid(row=0, column=0, padx=(0, 10), sticky="nsew")
         izquierda.grid_columnconfigure(0, weight=1)
-        izquierda.grid_rowconfigure(0, weight=8)
-        izquierda.grid_rowconfigure(1, weight=1)
+        izquierda.grid_rowconfigure(0, weight=0)  # Configuración fija
+        izquierda.grid_rowconfigure(1, weight=1)  # Solo tabla se expande
 
         derecha = ctk.CTkFrame(body, corner_radius=8)
         derecha.grid(row=0, column=1, padx=(10, 0), sticky="nsew")
-        derecha.grid_rowconfigure(1, weight=1)
+        derecha.grid_rowconfigure(0, weight=0)  # Título fijo
+        derecha.grid_rowconfigure(1, weight=1)  # Botones se expanden
         derecha.grid_columnconfigure(0, weight=1)
 
         # Panel superior izquierdo: configuración
         configuracion = ctk.CTkFrame(izquierda, corner_radius=8)
-        configuracion.grid(row=0, column=0, padx=15, pady=(15, 15), sticky="nsew")
+        configuracion.grid(row=0, column=0, padx=15, pady=(15, 15), sticky="ew")
         configuracion.grid_columnconfigure(1, weight=1)
-        configuracion.grid_rowconfigure(0, weight=0)
-        configuracion.grid_rowconfigure(1, weight=1)
-        configuracion.grid_rowconfigure(2, weight=2)
+        configuracion.grid_rowconfigure(0, weight=0)  # Asunto fijo
+        configuracion.grid_rowconfigure(1, weight=0)  # Mensaje fijo
+        configuracion.grid_rowconfigure(2, weight=0)  # Firma fija
 
         ctk.CTkLabel(
             configuracion,
@@ -258,7 +260,7 @@ class AppEnvioMasivo(ctk.CTk):
             font=ctk.CTkFont(size=14, weight="bold")
         ).grid(row=2, column=0, padx=14, pady=(6, 12), sticky="nw")
 
-        self.txt_firma = ctk.CTkTextbox(configuracion, height=140, corner_radius=10, border_width=1)
+        self.txt_firma = ctk.CTkTextbox(configuracion, height=40, corner_radius=10, border_width=1)
         self.txt_firma.grid(row=2, column=1, padx=14, pady=(12, 6), sticky="ew")
         self.txt_firma.insert("1.0", "Instituto de Profesionalización y Superación Docente")
 
@@ -361,6 +363,7 @@ class AppEnvioMasivo(ctk.CTk):
                 text=texto,
                 command=comando,
                 height=52,
+                width=200,
                 corner_radius=10,
                 fg_color=fg,
                 hover_color=hover,
