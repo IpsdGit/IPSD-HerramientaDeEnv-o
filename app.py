@@ -157,7 +157,7 @@ class AppEnvioMasivo(ctk.CTk):
     def crear_interfaz(self):
         titulo = ctk.CTkLabel(
             self,
-            text="Herramienta de Envío Masivo",
+            text="Herramienta de Envío",
             font=ctk.CTkFont(size=40, weight="bold"),
             fg_color="#0033A0",
             text_color="white",
@@ -262,7 +262,7 @@ class AppEnvioMasivo(ctk.CTk):
 
         self.txt_firma = ctk.CTkTextbox(configuracion, height=40, corner_radius=10, border_width=1)
         self.txt_firma.grid(row=2, column=1, padx=14, pady=(12, 6), sticky="ew")
-        self.txt_firma.insert("1.0", "Instituto de Profesionalización y Superación Docente")
+        self.txt_firma.insert("1.0", "Instituto de Profesionalización y Superación Docente.")
 
         # Panel inferior izquierdo: vista previa
         preview_panel = ctk.CTkFrame(izquierda, corner_radius=8)
@@ -398,7 +398,7 @@ class AppEnvioMasivo(ctk.CTk):
 
     def obtener_firma(self):
         firma_texto = self.txt_firma.get("1.0", "end").strip()
-        return firma_texto if firma_texto else "Instituto de Profesionalización y Superación Docente"
+        return firma_texto if firma_texto else "Instituto de Profesionalización y Superación Docente."
 
     def log(self, mensaje):
         hora = datetime.now().strftime("%H:%M:%S")
